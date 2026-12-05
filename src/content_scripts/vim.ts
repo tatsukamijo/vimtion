@@ -1885,12 +1885,32 @@ const updateVisualLineSelection = () => {
 // Helper function to set range in an element
 // setRangeInElement, updateVisualSelection, and visualSelect* functions now imported from visual/helpers
 
+// Notion's inline-formatting shortcuts use Cmd on macOS but Ctrl on
+// Windows/Linux (Ctrl+B bold, Ctrl+I italic, Ctrl+U underline, Ctrl+E inline
+// code, Ctrl+K link, Ctrl+Shift+S strikethrough, Ctrl+Shift+H highlight,
+// Ctrl+Shift+M comment). Cmd and Alt already fall through below; Ctrl did
+// not, so on Windows/Linux the visual reducers consumed the key as a bare
+// Vim motion (Ctrl+B moved back a word, Ctrl+D even deleted the selection)
+// and Notion never saw the shortcut. Return true only for formatting keys:
+// passing every Ctrl combo through would hand Chrome's own shortcuts
+// (Ctrl+U view-source, Ctrl+D bookmark, ...) the page.
+const NOTION_INLINE_FORMAT_KEYS = new Set(["b", "i", "u", "e", "k"]);
+const NOTION_INLINE_FORMAT_SHIFT_KEYS = new Set(["s", "h", "m"]);
+
+const isNotionInlineFormatShortcut = (e: KeyboardEvent): boolean => {
+  if (!e.ctrlKey || e.metaKey || e.altKey) return false;
+  const key = e.key.toLowerCase();
+  return e.shiftKey
+    ? NOTION_INLINE_FORMAT_SHIFT_KEYS.has(key)
+    : NOTION_INLINE_FORMAT_KEYS.has(key);
+};
+
 const visualReducer = (e: KeyboardEvent): boolean => {
   const { vim_info } = window;
 
-  // Allow Notion shortcuts with Cmd (macOS) or Alt modifier keys
-  // Note: Ctrl is reserved for Vim shortcuts (Ctrl+d, Ctrl+u, etc.)
-  if (e.metaKey || e.altKey) {
+  // Allow Notion shortcuts with Cmd (macOS), Alt, or Ctrl+<format key> on
+  // Windows/Linux. Other Ctrl combinations are reserved for Vim shortcuts.
+  if (e.metaKey || e.altKey || isNotionInlineFormatShortcut(e)) {
     return false;
   }
 
@@ -2124,9 +2144,9 @@ const visualReducer = (e: KeyboardEvent): boolean => {
 const visualLineReducer = (e: KeyboardEvent): boolean => {
   const { vim_info } = window;
 
-  // Allow Notion shortcuts with Cmd (macOS) or Alt modifier keys
-  // Note: Ctrl is reserved for Vim shortcuts (Ctrl+d, Ctrl+u, etc.)
-  if (e.metaKey || e.altKey) {
+  // Allow Notion shortcuts with Cmd (macOS), Alt, or Ctrl+<format key> on
+  // Windows/Linux. Other Ctrl combinations are reserved for Vim shortcuts.
+  if (e.metaKey || e.altKey || isNotionInlineFormatShortcut(e)) {
     return false;
   }
 

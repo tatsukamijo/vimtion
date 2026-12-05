@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **`p` / `P` in visual mode** replace the selection with the clipboard (`viwp` puts it over a word). The clipboard keeps its content, so the same text can be put again.
 
+### Fixed
+- **Ctrl+B / Ctrl+I / Ctrl+U / Ctrl+E / Ctrl+K and Ctrl+Shift+S / H / M in visual and visual-line mode** now reach Notion on Windows and Linux, so they format the selected text (bold, italic, underline, code, link, ...). Previously Ctrl was always consumed as a Vim motion (Ctrl+B even moved the cursor back a word) and Notion never saw the shortcut. On macOS the same shortcuts work with Cmd and were already passed through.
+
 ## [1.14.0] - 2026-11-06
 
 ### Added
