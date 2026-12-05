@@ -214,7 +214,7 @@ Operate on text inside or around delimiters. All operators (`d`, `c`, `y`) and v
   - Brackets: `vi(` `va(` `vi[` `va[` `vi{` `va{` `vi<` `va<`
   - Quotes: `vi'` `va'` `vi"` `va"` `` vi` va` ``
   - Other: `vi/` `va/` `vi*` `va*`
-- **Operate**: `d` `y` `c` or use Notion shortcuts (Cmd+B, Cmd+I, etc.)
+- **Operate**: `d` `y` `c` or use Notion shortcuts (Cmd+B on macOS, Ctrl+B on Windows/Linux, etc.)
 - **Put**: `p` / `P` replace the selection with the clipboard and leave the clipboard as it was, so `viwp` can put the same text again
 
 **Line-wise (`V`)**: Select with `j` `k` `gg` `G` `{` `}`, then `d` `y` `c`
@@ -224,7 +224,7 @@ Operate on text inside or around delimiters. All operators (`d`, `c`, `y`) and v
 - `va(` → selects `(example text)`
 - Then `d` to delete, `y` to yank, or `c` to change
 
-**Note**: Notion's native formatting shortcuts (Cmd+B, Cmd+I, Cmd+U, etc.) work on visual selections.
+**Note**: Notion's native formatting shortcuts (Cmd+B / Ctrl+B, Cmd+I / Ctrl+I, Cmd+U / Ctrl+U, etc.) work on visual selections.
 
 ## ⚠️ Known Limitations
 
